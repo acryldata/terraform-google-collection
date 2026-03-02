@@ -88,7 +88,7 @@ resource "google_cloudfunctions_function" "this" {
   description           = "Polls data from the Google Cloud API and sends to the Observe Pub/Sub topic."
   service_account_email = google_service_account.cloudfunction[0].email
 
-  runtime = "python310"
+  runtime = "python312"
   environment_variables = merge({
     "OUTPUT_BUCKET"                    = "gs://${google_storage_bucket.this[0].name}",
     "PARENT"                           = var.resource,
@@ -123,7 +123,7 @@ resource "google_cloudfunctions_function" "gcs_function" {
   description           = "Triggered by changes in the Google Cloud Storage bucket and sends data to the Observe Pub/Sub topic."
   service_account_email = google_service_account.cloudfunction[0].email
 
-  runtime = "python310"
+  runtime = "python312"
   environment_variables = merge({
     "OUTPUT_BUCKET"                    = "gs://${google_storage_bucket.this[0].name}",
     "PROJECT"                          = var.project_id
@@ -201,7 +201,7 @@ resource "google_cloudfunctions_function" "rest_of_assets" {
   description           = "Function that collections assets not capture by asset feed or asset exports."
   service_account_email = google_service_account.cloudfunction[0].email
 
-  runtime = "python310"
+  runtime = "python312"
   environment_variables = merge({
     "OUTPUT_BUCKET"                    = "gs://${google_storage_bucket.this[0].name}",
     "PARENT"                           = var.resource,
